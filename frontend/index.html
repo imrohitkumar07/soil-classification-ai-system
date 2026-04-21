@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmLens</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card card">
+        <p class="eyebrow">FarmLens</p>
+        <h1>FarmLens: Soil Classification and Crop Recommendation</h1>
+        <p class="hero-text">
+          Upload a soil image to predict the soil type, estimate texture and
+          moisture, use patch-based voting for local texture analysis, and get
+          rule-based crop suggestions.
+        </p>
+        <div class="pipeline">
+          <span>Image</span>
+          <span class="arrow">→</span>
+          <span>CNN Model</span>
+          <span class="arrow">→</span>
+          <span>Soil + Texture + Moisture</span>
+          <span class="arrow">→</span>
+          <span>Crop Recommendation</span>
+          <span class="arrow">→</span>
+          <span>Final Output</span>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card upload-card">
+          <h2>Upload Soil Image</h2>
+          <p class="card-note">
+            Choose a clear image of the soil sample for prediction.
+          </p>
+
+          <label class="upload-area" for="soilImage">
+            <input id="soilImage" type="file" accept="image/*" hidden />
+            <span class="upload-icon">Soil</span>
+            <span class="upload-title">Click to upload an image</span>
+            <span class="upload-subtitle">JPG, PNG, JPEG, or WEBP</span>
+          </label>
+
+          <button id="predictButton" class="primary-button" type="button">
+            Predict
+          </button>
+
+          <div id="loadingBox" class="loading-box hidden">
+            <div class="loader"></div>
+            <p>Analyzing soil image...</p>
+          </div>
+
+          <div
+            id="statusMessage"
+            class="alert-box alert-hidden"
+            role="alert"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>Image Preview</h2>
+          <div class="preview-frame">
+            <img
+              id="previewImage"
+              class="preview-image hidden"
+              alt="Selected soil preview"
+            />
+            <p id="previewPlaceholder" class="preview-placeholder">
+              Selected image will appear here
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-grid">
+          <article class="card result-card main-result">
+            <p class="result-label">Soil Type</p>
+            <h2 id="soilTypeValue">-</h2>
+          </article>
+
+          <article class="card result-card">
+            <p class="result-label">Confidence</p>
+            <h3 id="confidenceValue">-</h3>
+            <span id="confidenceBadge" class="confidence-badge" hidden></span>
+          </article>
+
+          <article class="card result-card">
+            <p class="result-label">Texture</p>
+            <h3 id="textureValue">-</h3>
+          </article>
+
+          <article class="card result-card">
+            <p class="result-label">Moisture</p>
+            <h3 id="moistureValue">-</h3>
+          </article>
+        </div>
+
+        <div class="details-grid">
+          <article class="card list-card">
+            <h2>Top 3 Crop Recommendations</h2>
+            <div id="cropList" class="item-list"></div>
+          </article>
+
+          <article class="card list-card">
+            <h2>Top 3 Soil Predictions</h2>
+            <div id="soilPredictionList" class="item-list"></div>
+          </article>
+
+          <article class="card list-card">
+            <h2>Patch Voting</h2>
+            <div id="patchVotingList" class="item-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/assets/script.js"></script>
+  </body>
+</html>
